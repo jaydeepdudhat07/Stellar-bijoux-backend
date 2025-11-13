@@ -42,6 +42,7 @@ export interface IProduct extends Document {
   price: number;
   description: string;
   photos: { url: string; publicId: string }[];
+  qa?: Array<{ question: string; answer: string }>;
   isActive: boolean;
   isFeatured: boolean;
 }

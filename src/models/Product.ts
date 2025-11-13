@@ -49,6 +49,16 @@ const productSchema = new Schema<IProduct>({
     url: String,
     publicId: String
   }],
+  qa: [{
+    question: {
+      type: String,
+      required: true
+    },
+    answer: {
+      type: String,
+      required: true
+    }
+  }],
   isActive: {
     type: Boolean,
     default: true

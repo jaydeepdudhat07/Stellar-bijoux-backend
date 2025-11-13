@@ -15,7 +15,9 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
     if (color) query.colors = { $in: [color] };
     if (carat) query.carat = carat;
     if (stone) query.stones = { $in: [stone] };
-    if (featured) query.isFeatured = featured === 'true';
+    if (featured === 'true' || featured === '1') {
+      query.isFeatured = true;
+    }
     if (search) {
       query.$or = [
         { title: { $regex: search, $options: 'i' } },
@@ -92,6 +94,7 @@ export const createProduct = async (req: Request, res: Response): Promise<void> 
       price,
       description,
       photos,
+      qa,
       isFeatured
     } = req.body;
 
@@ -121,6 +124,7 @@ export const createProduct = async (req: Request, res: Response): Promise<void> 
       price: priceNumber,
       description: description || '',
       photos: photos || [],
+      qa: qa || [],
       isFeatured: isFeatured || false
     });
 
@@ -158,6 +162,7 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
       price,
       description,
       photos,
+      qa,
       isActive,
       isFeatured
     } = req.body;
@@ -186,6 +191,7 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
     
     if (description !== undefined) product.description = description;
     if (photos !== undefined) product.photos = photos;
+    if (qa !== undefined) product.qa = qa;
     if (isActive !== undefined) product.isActive = isActive;
     if (isFeatured !== undefined) product.isFeatured = isFeatured;
 
